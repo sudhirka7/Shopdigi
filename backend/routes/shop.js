@@ -1,0 +1,3 @@
+import express from "express";import Shop from "../models/Shop.js";import {protect,adminOnly} from "../middleware/auth.js";
+const r=express.Router();r.get("/",async(req,res)=>{let s=await Shop.findOne();if(!s)s=await Shop.create({});res.json(s);});
+r.put("/",protect,adminOnly,async(req,res)=>{let s=await Shop.findOne();if(!s)s=await Shop.create(req.body);else{Object.assign(s,req.body);await s.save();}res.json(s);});export default r;

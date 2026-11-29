@@ -1,0 +1,8 @@
+import "dotenv/config";import mongoose from "mongoose";import bcrypt from "bcryptjs";import connectDB from "./config/db.js";import User from "./models/User.js";import Product from "./models/Product.js";import Shop from "./models/Shop.js";
+await connectDB();const email=(process.env.ADMIN_EMAIL||"admin@electrohub.com").toLowerCase();if(!await User.findOne({email}))await User.create({name:process.env.ADMIN_NAME||"Shop Admin",email,password:await bcrypt.hash(process.env.ADMIN_PASSWORD||"ChangeMe123!",12),role:"admin"});
+if(!await Product.countDocuments())await Product.insertMany([
+{name:"Wireless Headphones",category:"Audio",price:2499,stock:20,featured:true,description:"Comfortable wireless headphones with clear sound.",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"},
+{name:"Smart Watch",category:"Wearables",price:3999,stock:15,featured:true,description:"Smartwatch for everyday activity and notifications.",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"},
+{name:"Laptop",category:"Computers",price:54999,stock:8,featured:true,description:"A dependable laptop for work and study.",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"},
+{name:"Bluetooth Speaker",category:"Audio",price:1799,stock:25,description:"Portable speaker for music on the go.",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80"}]);
+if(!await Shop.countDocuments())await Shop.create({});console.log("Seeded. Admin:",email);await mongoose.disconnect();

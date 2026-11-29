@@ -1,0 +1,3 @@
+import mongoose from "mongoose";
+const schema=new mongoose.Schema({name:{type:String,default:"ElectroHub"},tagline:{type:String,default:"Technology made simple."},description:{type:String,default:"Your destination for electronics, computers and accessories."},address:{type:String,default:"Patna, Bihar, India"},phone:{type:String,default:"+91 98765 43210"},email:{type:String,default:"hello@electrohub.com"},hours:{type:String,default:"Monday - Saturday, 10 AM - 9 PM"}},{timestamps:true});
+export default mongoose.model("Shop",schema);

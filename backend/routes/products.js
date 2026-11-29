@@ -1,0 +1,6 @@
+import express from "express";import Product from "../models/Product.js";import {protect,adminOnly} from "../middleware/auth.js";
+const r=express.Router();
+r.get("/",async(req,res)=>{const f={};if(req.query.category&&req.query.category!=="All")f.category=req.query.category;if(req.query.search)f.name={$regex:req.query.search,$options:"i"};res.json(await Product.find(f).sort({featured:-1,createdAt:-1}));});
+r.post("/",protect,adminOnly,async(req,res)=>{try{res.status(201).json(await Product.create(req.body));}catch{res.status(400).json({message:"Invalid product details."});}});
+r.put("/:id",protect,adminOnly,async(req,res)=>{const p=await Product.findByIdAndUpdate(req.params.id,req.body,{new:true,runValidators:true});if(!p)return res.status(404).json({message:"Product not found"});res.json(p);});
+r.delete("/:id",protect,adminOnly,async(req,res)=>{const p=await Product.findByIdAndDelete(req.params.id);if(!p)return res.status(404).json({message:"Product not found"});res.json({message:"Deleted"});});export default r;
