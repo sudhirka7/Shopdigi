@@ -6,8 +6,8 @@ import Home from"./pages/Home";
 import Admin from"./pages/Admin";
 import{Login,Register}from"./pages/AuthPages";
 function Layout(){
-  return 
-    <><Navbar/>
+  return <>
+    <Navbar/>
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/login" element={<Login/>}/>
